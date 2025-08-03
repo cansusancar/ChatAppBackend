@@ -1,0 +1,24 @@
+{
+  "name": "chatapp-backend",
+  "version": "1.0.0",
+  "description": "Real-time Chat Application Backend with API Gateway",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd api && npm install && cd ../gateway && npm install",
+    "build:api": "cd api && npm run build",
+    "build:gateway": "cd gateway && npm run build",
+    "build:all": "npm run build:api && npm run build:gateway",
+    "start:api": "cd api && npm run start:dev",
+    "start:gateway": "cd gateway && npm run start:dev",
+    "start:all": "concurrently \"npm run start:api\" \"npm run start:gateway\"",
+    "debug:api": "cd api && npm run start:debug",
+    "debug:gateway": "cd gateway && npm run start:debug",
+    "debug:all": "concurrently \"npm run debug:api\" \"npm run debug:gateway\"",
+    "test:api": "cd api && npm test",
+    "test:gateway": "cd gateway && npm test",
+    "test:all": "npm run test:api && npm run test:gateway"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
